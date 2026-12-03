@@ -60,10 +60,7 @@ class TestCIntegrand:
 
     def test_lowlevelcallable_wraps(self) -> None:
         """LowLevelCallable wraps the capsule without error."""
-        try:
-            from scipy import LowLevelCallable
-        except ImportError:
-            from scipy.integrate import LowLevelCallable  # ty: ignore[unresolved-import]
+        from scipy import LowLevelCallable
 
         from eagar_tsai._integrand_ext import get_integrand_capsule
 
@@ -72,10 +69,7 @@ class TestCIntegrand:
 
     def test_result_matches_python_fallback(self) -> None:
         """C and Python integrands agree to within quad tolerance."""
-        try:
-            from scipy import LowLevelCallable
-        except ImportError:
-            from scipy.integrate import LowLevelCallable  # ty: ignore[unresolved-import]
+        from scipy import LowLevelCallable
         from scipy.integrate import quad
 
         from eagar_tsai._integrand_ext import get_integrand_capsule
