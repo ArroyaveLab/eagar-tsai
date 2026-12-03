@@ -81,10 +81,7 @@ def _get_integrand() -> Callable[..., float] | object:
         A LowLevelCallable (C extension) or the Python eagar_tsai_integrand.
     """
     try:
-        try:
-            from scipy import LowLevelCallable
-        except ImportError:
-            from scipy.integrate import LowLevelCallable  # ty: ignore[unresolved-import]
+        from scipy import LowLevelCallable
 
         from ._integrand_ext import get_integrand_capsule
 
