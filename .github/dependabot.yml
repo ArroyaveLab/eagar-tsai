@@ -1,27 +1,23 @@
 version: 2
-open-pull-requests-limit: 10
 updates:
   - package-ecosystem: "uv"
     directory: "/"
     schedule:
       interval: "monthly"
-    assignees:
-      - "dogusariturk"
-  - package-ecosystem: "pip"
-    directory: "/"
-    schedule:
-      interval: "monthly"
+    open-pull-requests-limit: 10
     assignees:
       - "dogusariturk"
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
       interval: "monthly"
+    open-pull-requests-limit: 10
     assignees:
       - "dogusariturk"
   - package-ecosystem: "pre-commit"
     directory: "/"
     schedule:
       interval: "monthly"
+    open-pull-requests-limit: 10
     assignees:
       - "dogusariturk"
