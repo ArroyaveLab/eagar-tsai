@@ -453,12 +453,12 @@ def _render_temperature_volume(
     pv.global_theme.font.color = "black"
 
     plotter = pv.Plotter(off_screen=off_screen or output is not None or not return_plotter)
-    plotter.set_background("white")  # ty: ignore[invalid-argument-type]
+    plotter.set_background("white")
 
     clipped = grid.clip(normal="y", origin=(0.0, 0.0, 0.0))
     plotter.add_mesh(clipped, scalars="Temperature_K", cmap="cividis", show_scalar_bar=False)
     if show_scalar_bar and return_plotter:
-        plotter.add_scalar_bar(  # ty: ignore[missing-argument]
+        plotter.add_scalar_bar(
             title="T (K)",
             title_font_size=30,
             label_font_size=26,
@@ -494,7 +494,7 @@ def _render_temperature_volume(
                 float(t_data.max()),
             )
 
-    plotter.reset_camera()  # ty: ignore[missing-argument]
+    plotter.reset_camera()
     cam = plotter.camera
     fp = np.asarray(cam.focal_point)
     look = np.asarray(cam.position) - fp
